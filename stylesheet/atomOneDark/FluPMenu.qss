@@ -1,6 +1,6 @@
 FluPMenu {
     qproperty-ppMenuBackgroundColor: rgb(44, 48, 54);
-	qproperty-ppMenuBorderColor: rgb(7, 31, 70);
+	qproperty-ppMenuBorderColor: rgb(71, 74, 79);
     qproperty-ppMenuItemNormalBackgroundColor: rgb(44, 48, 54);
     qproperty-ppMenuItemSelectedBackgroundColor:rgb(50, 54, 60);
     qproperty-ppMenuItemDisabledBackgroundColor: rgb(44, 48, 54);

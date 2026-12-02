@@ -1,6 +1,6 @@
 QMenu {
     background-color: rgb(44, 44, 44);
-    border: 1px solid rgb(28, 28, 28);
+    border: 1px solid rgb(55, 55, 55);
     border-radius: 8px;
     padding: 2px;
     /* padding-left: 4px; */

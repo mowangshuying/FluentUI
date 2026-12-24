@@ -11,7 +11,7 @@ cmake -DCMAKE_PREFIX_PATH=C:/Qt/6.9.0/msvc2022_64 -G"Visual Studio 17 2022" -A x
 cmake --build . --config Debug
 ```
 
-> Qt 安装路径：`C:/Qt/6.9.0/msvc2022_64`（本机另有 5.15.2 / 6.5.1 / 6.8.1）
+> Qt 安装路径：`C:/Qt/6.9.0/msvc2022_64`（本机另有 5.15.2 / 6.5.1 / 6.11.0）
 > 编译产物输出目录：`build/debug/bin/`（包含 `Gallery.exe`、`Examples.exe` 等）
 
 ## 运行 Gallery
@@ -25,7 +25,7 @@ $env:PATH = "C:\Qt\6.9.0\msvc2022_64\bin;" + $env:PATH
 ## Python 绑定
 
 ```bash
-# 构建 Python 绑定（前置依赖：pip install PySide6==6.9.0 shiboken6==6.9.0，Python 3.12/3.13）
+# 构建 Python 绑定（前置依赖：Python 3.13，pip install PySide6==6.9.0 shiboken6==6.9.0 shiboken6-generator==6.9.0；Shiboken 解析头文件需要 LLVM 18，设 LLVM_INSTALL_DIR）
 cmake -DBUILD_PYTHON_BINDINGS=ON -DCMAKE_PREFIX_PATH=C:/Qt/6.9.0/msvc2022_64 -G"Visual Studio 17 2022" -A x64 <repo> -B <repo>/build-bindings
 cmake --build <repo>/build-bindings --config Release --target PySide6FluentUI
 ```
@@ -40,21 +40,20 @@ cmake --build <repo>/build-bindings --config Release --target PySide6FluentUI
 |------|--------|------|
 | `USE_QRC` | `TRUE` | 使用 Qt 资源文件 |
 | `BUILD_GALLERY` | `TRUE` | 构建 Gallery 演示应用 |
-| `BUILD_ICONTOOL` | `FALSE` | 构建图标工具 |
 | `BUILD_PYTHON_BINDINGS` | `FALSE` | 构建 PySide6 Python 绑定 |
 
-> 另可在 `CMakeUserPresets.json` 使用 `6.8.1_msvc2022_64` 预设（QTDIR=C:/Qt/6.8.1/msvc2022_64，Ninja x64）。
+> 另可在 `CMakeUserPresets.json` 使用 `6.8.1_msvc2022_64` 预设（名为 6.8.1，实际 QTDIR=C:/Qt/6.9.0/msvc2022_64，Ninja x64）。
 
 ## 项目结构
 
-- `controls/` - 187 个 Fluent Design 控件（静态库 `FluentUI::Controls`）
+- `controls/` - 189 个 Fluent Design 控件（静态库 `FluentUI::Controls`）
 - `utils/` - 主题/图标/配置工具类（静态库 `FluentUI::Utils`）
 - `gallery/` - 主演示应用（可执行文件，59 个控件展示页）
-- `examples/` - 单控件演示（可执行文件，76 个 Demo）
-- `bindings/PySide6/` - PySide6 Python 绑定（Shiboken6 生成）
-- `3rdparty/` - 源码集成的第三方库（framelesshelper、qwindowkit 静态链接，无独立 DLL）
-- `stylesheet/` - QSS 文件：`light/dark/atomOneDark` 三套主题各 195 个（共 585）
-- `code/` - Gallery 页面的 Markdown 代码示例（61 个）
+- `examples/` - 单控件演示（可执行文件，77 个 Demo）
+- `bindings/PySide6/` - PySide6 Python 绑定（Shiboken6 生成，包内 `controls/` + `utils/` 子包 + `py.typed`）
+- `3rdparty/` - 6 个源码集成的第三方库（framelesshelper、qwindowkit 静态链接，无独立 DLL）
+- `stylesheet/` - QSS 文件：`light/dark/atomOneDark` 三套主题各 196 个（共 588）
+- `code/` - Gallery 页面的 Markdown 代码示例（68 个）
 - `i18n/` - 翻译文件（Controls/Gallery 的 en-US、zh-CN 的 .ts/.qm）
 - `scripts/` - 构建/打包/清理脚本（build&pack/package/clean/format/lupdate/lrelease/pushTag/dellogs）
 - `res/` - 资源与图片（ControlImages、Segoe_Fluent_Icons.ttf 等）

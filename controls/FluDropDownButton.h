@@ -6,7 +6,8 @@
 #include "../utils/FluUtils.h"
 #include <QStyleOption>
 #include <QPainter>
-#include "FluMenu.h"
+#include "FluPMenu.h"
+#include "FluAction.h"
 #include <QIcon>
 
 class FluDropDownButton : public FluWidget
@@ -59,5 +60,5 @@ class FluDropDownButton : public FluWidget
     QString m_svgDarkPath;
 
     QHBoxLayout* m_mainLayout;
-    FluMenu* m_menu;
+    FluPMenu* m_menu;
 };

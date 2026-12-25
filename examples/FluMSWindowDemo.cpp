@@ -43,7 +43,7 @@ FluMSWindowDemo::FluMSWindowDemo(QWidget* parent /*= nullptr*/) : FluMSWindow(pa
     auto settingsPage = new FluMSPage("Settings Page");
     addWidget(FluAwesomeType::Settings, "Settings", "SettingsPage", settingsPage, FluMSNavigationItemPosition::Bottom);
 
-    m_contextMenu = new FluMenu;
+    m_contextMenu = new FluPMenu(this);
     auto lightAction = new FluAction;
     lightAction->setText("light");
     auto darkAction = new FluAction;

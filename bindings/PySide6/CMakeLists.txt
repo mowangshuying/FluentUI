@@ -200,11 +200,7 @@ set(FLUENTUI_HEADERS
     # Controls - Popup/Dialog
     "${CMAKE_SOURCE_DIR}/controls/FluDialog.h"
     "${CMAKE_SOURCE_DIR}/controls/FluMessageBox.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluMenu.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluMenuBar.h"
     "${CMAKE_SOURCE_DIR}/controls/FluAction.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluRoundMenu.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluRoundMenuView.h"
     "${CMAKE_SOURCE_DIR}/controls/FluTeachingTip.h"
     "${CMAKE_SOURCE_DIR}/controls/FluTeachingTipContent.h"
     "${CMAKE_SOURCE_DIR}/controls/FluVFlyout.h"
@@ -293,10 +289,7 @@ set(FLUENTUI_HEADERS
     "${CMAKE_SOURCE_DIR}/controls/FluDatePickerView.h"
     "${CMAKE_SOURCE_DIR}/controls/FluDatePickerViewMask.h"
     "${CMAKE_SOURCE_DIR}/controls/FluFlowLayout.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluIndicatorMenuItemDeleage.h"
     "${CMAKE_SOURCE_DIR}/controls/FluListViewItemDelegate.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluMenuAniMgr.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluMenuItemDelegate.h"
     "${CMAKE_SOURCE_DIR}/controls/FluMSWindow.h"
     "${CMAKE_SOURCE_DIR}/controls/FluPMenuBarStyle.h"
     "${CMAKE_SOURCE_DIR}/controls/FluPMenuStyle.h"
@@ -305,9 +298,7 @@ set(FLUENTUI_HEADERS
     "${CMAKE_SOURCE_DIR}/controls/FluScrollBarHandle.h"
     "${CMAKE_SOURCE_DIR}/controls/FluScrollBarTrunk.h"
     "${CMAKE_SOURCE_DIR}/controls/FluScrollDelegate.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluShortcutMenuItemDelegate.h"
     "${CMAKE_SOURCE_DIR}/controls/FluStackedLayout.h"
-    "${CMAKE_SOURCE_DIR}/controls/FluSubMenuItemWidget.h"
     "${CMAKE_SOURCE_DIR}/controls/FluTableItemDelegate.h"
     "${CMAKE_SOURCE_DIR}/controls/FluThread.h"
     "${CMAKE_SOURCE_DIR}/controls/FluTimePicker24H.h"
@@ -416,11 +407,7 @@ set(GENERATED_WRAPPER_FILES
     # Controls wrappers - Popup/Dialog
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fludialog_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flumessagebox_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flumenu_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flumenubar_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluaction_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluroundmenu_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluroundmenuview_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluteachingtip_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluteachingtipcontent_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluvflyout_wrapper.cpp
@@ -510,10 +497,7 @@ set(GENERATED_WRAPPER_FILES
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fludatepickerview_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fludatepickerviewmask_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluflowlayout_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluindicatormenuitemdeleage_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flulistviewitemdelegate_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flumenuanimgr_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flumenuitemdelegate_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flumswindow_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flupmenubarstyle_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flupmenustyle_wrapper.cpp
@@ -522,9 +506,7 @@ set(GENERATED_WRAPPER_FILES
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluscrollbarhandle_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluscrollbartrunk_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluscrolldelegate_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flushortcutmenuitemdelegate_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flustackedlayout_wrapper.cpp
-    ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flusubmenuitemwidget_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flutableitemdelegate_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/fluthread_wrapper.cpp
     ${BINDINGS_OUTPUT_DIR}/PySide6FluentUI/flutimepicker24h_wrapper.cpp

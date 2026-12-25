@@ -3,8 +3,8 @@
 #include "FluAEmptyPage.h"
 #include "../utils/FluUtils.h"
 #include "../controls/FluDisplayBox.h"
-#include "../controls/FluMenu.h"
-#include "../controls/FluMenuBar.h"
+#include "../controls/FluPMenu.h"
+#include "../controls/FluPMenuBar.h"
 #include "../controls/FluVScrollView.h"
 
 class FluMenuBarPage : public FluAEmptyPage
@@ -16,8 +16,6 @@ class FluMenuBarPage : public FluAEmptyPage
     void addSimpleMenuBar();
 
     void addMenuBarWithAccelerators();
-
-    void addRoundMenu();
 
   public slots:
     void onThemeChanged();

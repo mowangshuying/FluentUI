@@ -12,7 +12,7 @@ FluCommandBarIconItem::FluCommandBarIconItem(QWidget* parent) : FluCommandBarIte
     m_iconButton->setObjectName("iconBtn");
     m_mainLayout->addWidget(m_iconButton);
 
-    m_roundMenu = new FluRoundMenu("", FluAwesomeType::None, this);
+    m_roundMenu = new FluPMenu(this);
 
     setFixedHeight(26);
     onThemeChanged();
@@ -32,12 +32,12 @@ FluCommandBarIconItem::FluCommandBarIconItem(FluAwesomeType type, QWidget* paren
     m_iconButton->setIcon(FluIconUtils::getFluentIcon(m_awesomeType, FluThemeUtils::getUtils()->getTheme()));
 }
 
-FluRoundMenu* FluCommandBarIconItem::getRoundMenu()
+FluPMenu* FluCommandBarIconItem::getRoundMenu()
 {
     return m_roundMenu;
 }
 
-void FluCommandBarIconItem::setRoundMenu(FluRoundMenu* menu)
+void FluCommandBarIconItem::setRoundMenu(FluPMenu* menu)
 {
     m_roundMenu->deleteLater();
     m_roundMenu = menu;

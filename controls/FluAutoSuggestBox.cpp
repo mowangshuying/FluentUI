@@ -29,12 +29,11 @@ FluAutoSuggestBox::FluAutoSuggestBox(bool isSearch /*=false*/, QWidget* parent /
     m_lineEdit->installEventFilter(this);
 
     m_completerMenu = new FluCompleterMenu(this);
-    m_completerMenu->setMaxVisibleItems(5);
     m_completerMenu->installEventFilter(this);
 
     connect(m_lineEdit, &QLineEdit::textEdited, this, &FluAutoSuggestBox::onTextEdited);
 
-    connect(m_completerMenu, &FluRoundMenu::triggered, [=](QAction* action) {
+    connect(m_completerMenu, &FluCompleterMenu::triggered, [=](QAction* action) {
         m_lineEdit->setText(action->text());
         int index = 0;
         for (auto tmpAct : m_completerMenu->actions())

@@ -9,7 +9,7 @@
 #include "FluWindowkitButton.h"
 #include "FluThemeButton.h"
 #include <QMainWindow>
-#include "FluMenuBar.h"
+#include "FluPMenuBar.h"
 // #include <QWKWidgets/widgetwindowagent.h>
 // #include "QWKWidgets/widgetwindowagent.h"
 
@@ -27,7 +27,7 @@ class FluWindowKitWindow : public QMainWindow
     // QWK::WidgetWindowAgent *agent;
     FluWindowKitTitleBar *m_titleBar;
 
-    FluMenuBar *m_menuBar;
+    FluPMenuBar *m_menuBar;
     FluLabel *m_titleLabel;
     FluWindowkitButton *m_iconButton;
 

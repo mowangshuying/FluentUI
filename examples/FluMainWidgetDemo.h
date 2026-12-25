@@ -7,9 +7,9 @@
 #include <FramelessHelper/Widgets/standardsystembutton.h>
 #include <FramelessHelper/Widgets/standardtitlebar.h>
 
-#include "../controls/FluMenuBar.h"
+#include "../controls/FluPMenuBar.h"
 #include "../controls/FluAction.h"
-#include "../controls/FluMenu.h"
+#include "../controls/FluPMenu.h"
 
 class FluMainWidgetDemo : public FluFrameLessWidget
 {
@@ -53,5 +53,5 @@ class FluMainWidgetDemo : public FluFrameLessWidget
     }
 
   protected:
-    FluMenuBar* m_menuBar;
+    FluPMenuBar* m_menuBar;
 };

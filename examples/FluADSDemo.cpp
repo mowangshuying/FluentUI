@@ -1,7 +1,6 @@
 #include "FluADSDemo.h"
-#include "../controls/FluMenuBar.h"
 #include "../controls/FluAction.h"
-#include "../controls/FluMenu.h"
+#include "../controls/FluPMenu.h"
 
 // #fill:#000000;
 FluADSDemo::FluADSDemo(QWidget* parent /*= nullptr*/) : FluWindowKitWindow(parent)
@@ -11,17 +10,12 @@ FluADSDemo::FluADSDemo(QWidget* parent /*= nullptr*/) : FluWindowKitWindow(paren
     FluDockManager::setConfigFlag(FluDockManager::XmlCompressionEnabled, false);
     FluDockManager::setConfigFlag(FluDockManager::FocusHighlighting, true);
 
-    // auto menuBar = new FluMenuBar;
-    // m_agent->setHitTestVisible(menuBar);
-    // m_titleBar->setMenuBar(menuBar);
-    //   menuBar->move(50, 50);
-
     auto newFileAction = new FluAction("new");
     auto openFileAction = new FluAction("Open");
     auto saveFileAction = new FluAction("Save");
     auto exitFileAction = new FluAction("Exit");
 
-    auto fileMenu = new FluMenu();
+    auto fileMenu = new FluPMenu();
     fileMenu->setTitle("File(&F)");
     fileMenu->addAction(newFileAction);
     fileMenu->addAction(openFileAction);
@@ -36,7 +30,7 @@ FluADSDemo::FluADSDemo(QWidget* parent /*= nullptr*/) : FluWindowKitWindow(paren
     auto copyEditAction = new FluAction("Copy");
     auto pasteEditAction = new FluAction("Paste");
 
-    auto editMenu = new FluMenu(m_menuBar);
+    auto editMenu = new FluPMenu(m_menuBar);
     editMenu->setTitle("Edit(&E)");
     editMenu->addAction(undoEditAction);
     editMenu->addAction(cutEditAction);
@@ -46,7 +40,7 @@ FluADSDemo::FluADSDemo(QWidget* parent /*= nullptr*/) : FluWindowKitWindow(paren
 
     // Help
     auto aboutAction = new FluAction("About");
-    auto helpMenu = new FluMenu(m_menuBar);
+    auto helpMenu = new FluPMenu(m_menuBar);
     helpMenu->setTitle("Help(&H)");
     helpMenu->addAction(aboutAction);
     m_menuBar->addAction(helpMenu->menuAction());

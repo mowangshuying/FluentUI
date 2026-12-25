@@ -9,7 +9,6 @@
 #include "FluTextAreaDemo.h"
 #include "FluExpandDemo.h"
 #include "FluDisplayCodeDemo.h"
-#include "FluMenuDemo.h"
 #include "FluDisplayBoxDemo.h"
 #include "FluDisplayIconBoxDemo.h"
 #include "FluComboBoxDemo.h"
@@ -29,8 +28,6 @@
 #include "FluToolTipDemo.h"
 #include "FluPasswordBoxDemo.h"
 #include "FluSpinBoxDemo.h"
-#include "FluMenuDemo.h"
-#include "FluMenuBarDemo.h"
 #include "FluInfoBarDemo.h"
 #include "FluThreadDemo.h"
 #include "FluTextEditDemo.h"
@@ -61,7 +58,6 @@
 #include "FluTableViewExDemo.h"
 #include "FluMSWindowDemo.h"
 #include "FluSplitterDemo.h"
-#include "FluRoundMenuDemo.h"
 #include "FluShortcutPickerDemo.h"
 #include "FluSegmentedDemo.h"
 #include "FluPaginationDemo.h"
@@ -127,8 +123,6 @@ int main(int argc, char **argv)
     // FluButtonDemo demo;
     // demo.show();
 
-    //  FluMenuDemo demo;
-    //  demo.show();
 
     // FluDisplayBoxDemo demo;
     // demo.show();
@@ -196,8 +190,6 @@ int main(int argc, char **argv)
     // FluSpinBoxDemo demo;
     // demo.show();
 
-    // FluMenuBarDemo demo;
-    // demo.show();
 
     // FluInfoBarDemo demo;
     // demo.show();
@@ -319,8 +311,6 @@ int main(int argc, char **argv)
     // FluSplitterDemo demo;
     // demo.show();
 
-    // FluRoundMenuDemo demo;
-    // demo.show();
 
     // FluShortcutPickerDemo demo;
     // demo.show();
@@ -382,8 +372,6 @@ int main(int argc, char **argv)
     // FluGifBoxDemo demo;
     // demo.show();
 
-    // FluRoundMenuDemo demo;
-    // demo.show();
 
     // FluSystemTrayIconDemo demo;
     // demo.show();
@@ -417,8 +405,6 @@ int main(int argc, char **argv)
     // FluButtonDemo demo;
     // demo.show();
 
-    // FluMenuBarDemo demo;
-    // demo.show();
 
     // FluComboBoxDemo demo;
     // demo.show();

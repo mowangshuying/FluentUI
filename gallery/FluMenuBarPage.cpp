@@ -1,6 +1,6 @@
 #include "FluMenuBarPage.h"
 #include "../controls/FluPushButton.h"
-#include "../controls/FluRoundMenu.h"
+#include "../controls/FluAction.h"
 
 FluMenuBarPage::FluMenuBarPage(QWidget* parent /*= nullptr*/) : FluAEmptyPage(parent)
 {
@@ -13,8 +13,6 @@ FluMenuBarPage::FluMenuBarPage(QWidget* parent /*= nullptr*/) : FluAEmptyPage(pa
     addMenuBarWithAccelerators();
 
     onThemeChanged();
-
-    addRoundMenu();
 }
 
 void FluMenuBarPage::addSimpleMenuBar()
@@ -24,7 +22,7 @@ void FluMenuBarPage::addSimpleMenuBar()
     displayBox1->setCodeByPath("../code/MenuBarPageCode1.md");
     displayBox1->setBodyWidgetFixedHeight(96);
 
-    auto menuBar = new FluMenuBar;
+    auto menuBar = new FluPMenuBar;
     // menuBar->move(50, 50);
 
     auto newFileAction = new FluAction(tr("new"));
@@ -32,7 +30,7 @@ void FluMenuBarPage::addSimpleMenuBar()
     auto saveFileAction = new FluAction(tr("Save"));
     auto exitFileAction = new FluAction(tr("Exit"));
 
-    auto fileMenu = new FluMenu(menuBar);
+    auto fileMenu = new FluPMenu(menuBar);
     fileMenu->setTitle(tr("File"));
     fileMenu->addAction(newFileAction);
     fileMenu->addAction(openFileAction);
@@ -46,7 +44,7 @@ void FluMenuBarPage::addSimpleMenuBar()
     auto copyEditAction = new FluAction(tr("Copy"));
     auto pasteEditAction = new FluAction(tr("Paste"));
 
-    auto editMenu = new FluMenu(menuBar);
+    auto editMenu = new FluPMenu(menuBar);
     editMenu->setTitle(tr("Edit"));
     editMenu->addAction(undoEditAction);
     editMenu->addAction(cutEditAction);
@@ -56,7 +54,7 @@ void FluMenuBarPage::addSimpleMenuBar()
 
     // Help
     auto aboutAction = new FluAction(tr("About"));
-    auto helpMenu = new FluMenu(menuBar);
+    auto helpMenu = new FluPMenu(menuBar);
     helpMenu->setTitle(tr("Help"));
     helpMenu->addAction(aboutAction);
     menuBar->addMenu(helpMenu);
@@ -72,7 +70,7 @@ void FluMenuBarPage::addMenuBarWithAccelerators()
     displayBox1->setCodeByPath("../code/MenuBarPageCode2.md");
     displayBox1->setBodyWidgetFixedHeight(96);
 
-    auto menuBar = new FluMenuBar;
+    auto menuBar = new FluPMenuBar;
     // menuBar->move(50, 50);
 
     auto newFileAction = new FluAction(tr("New"));
@@ -85,7 +83,7 @@ void FluMenuBarPage::addMenuBarWithAccelerators()
     saveFileAction->setShortcut(QKeySequence::Save);
     exitFileAction->setShortcut(QKeySequence("Ctrl+E"));
 
-    auto fileMenu = new FluMenu(menuBar);
+    auto fileMenu = new FluPMenu(menuBar);
     fileMenu->setTitle(tr("File"));
     fileMenu->addAction(newFileAction);
     fileMenu->addAction(openFileAction);
@@ -104,7 +102,7 @@ void FluMenuBarPage::addMenuBarWithAccelerators()
     copyEditAction->setShortcut(QKeySequence::Copy);
     pasteEditAction->setShortcut(QKeySequence::Paste);
 
-    auto editMenu = new FluMenu(menuBar);
+    auto editMenu = new FluPMenu(menuBar);
     editMenu->setTitle(tr("Edit"));
     editMenu->addAction(undoEditAction);
     editMenu->addAction(cutEditAction);
@@ -116,68 +114,13 @@ void FluMenuBarPage::addMenuBarWithAccelerators()
     auto aboutAction = new FluAction(tr("About"));
     aboutAction->setShortcut(QKeySequence("Ctrl+L"));
 
-    auto helpMenu = new FluMenu(menuBar);
+    auto helpMenu = new FluPMenu(menuBar);
     helpMenu->setTitle(tr("Help"));
     helpMenu->addAction(aboutAction);
     menuBar->addMenu(helpMenu);
 
     displayBox1->getBodyLayout()->addWidget(menuBar);
     m_scrollView->addWidget(displayBox1, 0, Qt::AlignTop);
-}
-
-void FluMenuBarPage::addRoundMenu()
-{
-    auto displayBox = new FluDisplayBox;
-    displayBox->setTitle(tr("A Round Menu"));
-    displayBox->setCodeByPath("../code/MenuBarPageCode3.md");
-
-    auto btn = new FluPushButton;
-    btn->setText(tr("show menu"));
-    btn->setFixedWidth(120);
-
-    FluRoundMenu* roundMenu = new FluRoundMenu("", FluAwesomeType::None, this);
-    auto copyAction = new FluAction(FluAwesomeType::Copy, tr("Copy"));
-    roundMenu->addAction(copyAction);
-
-    auto cutAction = new FluAction(FluAwesomeType::Cut, tr("Cut"));
-    roundMenu->addAction(cutAction);
-
-    auto subRoundMenu = new FluRoundMenu(tr("Add to"), FluAwesomeType::Add);
-    auto musicAction = new FluAction(tr("Music"));
-    auto videoAction = new FluAction(tr("Video"));
-
-    QList<QAction*> actions;
-    actions.append(musicAction);
-    actions.append(videoAction);
-    subRoundMenu->addActions(actions);
-    roundMenu->addMenu(subRoundMenu);
-
-    auto pasteAction = new FluAction(FluAwesomeType::Paste, tr("Paste"));
-    roundMenu->addAction(pasteAction);
-
-    auto undoAction = new FluAction(FluAwesomeType::Undo, tr("Undo"));
-    roundMenu->addAction(undoAction);
-
-    roundMenu->addSeparator();
-
-    auto selectAllAction = new FluAction(tr("Select all"));
-    roundMenu->addAction(selectAllAction);
-
-    auto settingAction = new FluAction(FluAwesomeType::Settings, tr("Setting"));
-    auto helpAction = new FluAction(FluAwesomeType::Help, tr("Help"));
-    auto feedbackAction = new FluAction(FluAwesomeType::Feedback, tr("Feedback"));
-
-    roundMenu->addAction(settingAction);
-    roundMenu->addAction(helpAction);
-    roundMenu->addAction(feedbackAction);
-
-    displayBox->getBodyLayout()->addWidget(btn);
-    m_scrollView->addWidget(displayBox, 0, Qt::AlignTop);
-
-    connect(btn, &FluPushButton::clicked, this, [=]() {
-        auto gp = btn->mapToGlobal(QPoint(btn->width() + 5, -100));
-        roundMenu->exec(gp, true, FluMenuAniType::dropDown);
-    });
 }
 
 void FluMenuBarPage::onThemeChanged()

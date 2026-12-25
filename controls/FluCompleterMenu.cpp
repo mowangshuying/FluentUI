@@ -1,5 +1,5 @@
 #include "FluCompleterMenu.h"
-#include "FluIndicatorMenuItemDeleage.h"
+#include "FluAction.h"
 #include "FluAutoSuggestBox.h"
 #include <QKeyEvent>
 #include <QStyle>
@@ -7,18 +7,18 @@
 FluCompleterMenu::FluCompleterMenu(FluAutoSuggestBox* autoSuggestBox, QWidget* parent /*= nullptr*/) : FluCompleterMenu("", FluAwesomeType::None, parent)
 {
     m_autoSuggestBox = autoSuggestBox;
-    getView()->setItemDelegate(new FluIndicatorMenuItemDeleage);
     installEventFilter(this);
-    setItemHeight(26);
+    setMenuItemHeight(26);
 }
 
-FluCompleterMenu::FluCompleterMenu(QString title, FluAwesomeType iconType, QWidget* parent /*= nullptr*/) : FluRoundMenu(title, iconType, parent)
+FluCompleterMenu::FluCompleterMenu(QString title, FluAwesomeType iconType, QWidget* parent /*= nullptr*/) : FluPMenu(title, parent)
 {
+    Q_UNUSED(iconType);
 }
 
 void FluCompleterMenu::updateActions(std::vector<QString> keys)
 {
-    FluRoundMenu::clear();
+    clear();
     for (auto key : keys)
     {
         auto action = new FluAction(key);
@@ -34,15 +34,12 @@ void FluCompleterMenu::popup(QPoint pos)
         return;
     }
 
-    if (getView()->width() < m_autoSuggestBox->width())
+    if (sizeHint().width() < m_autoSuggestBox->width())
     {
-        getView()->setMinimumWidth(m_autoSuggestBox->width());
+        setMinimumWidth(m_autoSuggestBox->width());
         adjustSize();
     }
 
-    getView()->setProperty("radiusType", "NoTopRadius");
-    getView()->style()->polish(getView());
-    getView()->setFocusPolicy(Qt::NoFocus);
     setFocusPolicy(Qt::NoFocus);
     exec(pos);
 }
@@ -50,21 +47,20 @@ void FluCompleterMenu::popup(QPoint pos)
 bool FluCompleterMenu::eventFilter(QObject* watched, QEvent* event)
 {
     if (event->type() != QEvent::KeyPress)
-        return FluRoundMenu::eventFilter(watched, event);
+        return FluPMenu::eventFilter(watched, event);
 
     m_autoSuggestBox->hockEvent(event);
-    getView()->hockEvent(event);
 
     QKeyEvent* keyEvent = (QKeyEvent*)event;
     if (keyEvent->key() == Qt::Key_Escape)
     {
         close();
     }
-    else if ((keyEvent->key() == Qt::Key_Return || keyEvent->key() == Qt::Key_Enter) && getView()->currentRow() >= 0)
+    else if ((keyEvent->key() == Qt::Key_Return || keyEvent->key() == Qt::Key_Enter) && activeAction() != nullptr)
     {
-        FluCompleterMenu::onItemClicked(getView()->currentItem());
+        activeAction()->trigger();
         close();
     }
 
-    return FluRoundMenu::eventFilter(watched, event);
+    return FluPMenu::eventFilter(watched, event);
 }

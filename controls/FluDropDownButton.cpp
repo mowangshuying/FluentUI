@@ -27,7 +27,7 @@ FluDropDownButton::FluDropDownButton(QWidget* parent /*= nullptr*/) : FluWidget(
     m_mainLayout->addWidget(m_iconButton);
     setFixedHeight(30);
 
-    m_menu = new FluMenu;
+    m_menu = new FluPMenu(this);
 
     connect(m_textButton, &QPushButton::clicked, [=](bool b) { emit clicked(); });
     connect(m_iconButton, &QPushButton::clicked, [=](bool b) { emit clicked(); });

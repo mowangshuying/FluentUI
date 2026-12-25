@@ -4,9 +4,9 @@ FluIndicatorRoundMenu::FluIndicatorRoundMenu(QWidget* parent) : FluIndicatorRoun
 {
 }
 
-FluIndicatorRoundMenu::FluIndicatorRoundMenu(QString title, FluAwesomeType iconType, QWidget* parent) : FluRoundMenu(title, iconType, parent)
+FluIndicatorRoundMenu::FluIndicatorRoundMenu(QString title, FluAwesomeType iconType, QWidget* parent) : FluPMenu(title, parent)
 {
-    getView()->setItemDelegate(new FluIndicatorMenuItemDeleage);
+    Q_UNUSED(iconType);
 }
 
 void FluIndicatorRoundMenu::popup(QPoint pos)
@@ -20,15 +20,13 @@ void FluIndicatorRoundMenu::popup(QPoint pos)
     auto parentWidget = (QWidget*)parent();
     if (parentWidget != nullptr)
     {
-        if (getView()->width() < parentWidget->width())
+        if (sizeHint().width() < parentWidget->width())
         {
-            getView()->setMinimumWidth(parentWidget->width());
+            setMinimumWidth(parentWidget->width());
             adjustSize();
         }
     }
 
-    // getView()->setProperty("radiusType", "NoTopRadius");
-    getView()->setFocusPolicy(Qt::NoFocus);
     setFocusPolicy(Qt::NoFocus);
     exec(pos);
 }

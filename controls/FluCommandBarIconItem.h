@@ -7,7 +7,7 @@
 #include <QStyleOption>
 #include <QStyle>
 #include <QPainter>
-#include "FluRoundMenu.h"
+#include "FluPMenu.h"
 
 class FluCommandBarIconItem : public FluCommandBarItem
 {
@@ -17,9 +17,9 @@ class FluCommandBarIconItem : public FluCommandBarItem
 
     FluCommandBarIconItem(FluAwesomeType type, QWidget* parent = nullptr);
 
-    FluRoundMenu* getRoundMenu();
+    FluPMenu* getRoundMenu();
 
-    void setRoundMenu(FluRoundMenu* menu);
+    void setRoundMenu(FluPMenu* menu);
 
     void showAtBottomLeft();
     void showAtBottomRight();
@@ -43,5 +43,5 @@ class FluCommandBarIconItem : public FluCommandBarItem
     QPushButton* m_iconButton;
     FluAwesomeType m_awesomeType;
 
-    FluRoundMenu* m_roundMenu;
+    FluPMenu* m_roundMenu;
 };

@@ -5,7 +5,6 @@
 #include "../controls/FluStackedLayout.h"
 #include "../controls/FluHNavigationView.h"
 #include <QVBoxLayout>
-#include "../controls/FluMenu.h"
 #include "../controls/FluAction.h"
 
 class FluTemplateDemo : public FluFrameLessWidget

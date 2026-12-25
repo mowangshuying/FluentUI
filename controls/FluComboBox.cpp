@@ -34,7 +34,6 @@ FluComboBox::FluComboBox(QWidget* parent /*= nullptr*/) : FluWidget(parent)
     setFocusPolicy(Qt::StrongFocus);
 
     m_menu = new FluIndicatorRoundMenu("", FluAwesomeType::None, this);
-    m_menu->getView()->setBTSpacing(true);
 
     m_chevronAni = new QPropertyAnimation(this, "chevronRotation", this);
     m_chevronAni->setDuration(200);
@@ -52,14 +51,14 @@ FluComboBox::FluComboBox(QWidget* parent /*= nullptr*/) : FluWidget(parent)
 
         if (m_currentIndex >= 0 && m_currentIndex < m_menu->actions().size())
         {
-            m_menu->setDefaultAction(m_currentIndex);
+            m_menu->setActiveAction(m_menu->actions().at(m_currentIndex));
         }
 
         startChevronAnimation(true);
         m_menu->popup(leftBottomPos);
     });
 
-    connect(m_menu, &FluRoundMenu::triggered, [=](QAction* action) {
+    connect(m_menu, &FluIndicatorRoundMenu::triggered, [=](QAction* action) {
         int nIndex = m_menu->actions().indexOf(action);
         if (nIndex < 0)
             return;
@@ -68,7 +67,7 @@ FluComboBox::FluComboBox(QWidget* parent /*= nullptr*/) : FluWidget(parent)
         startChevronAnimation(false);
     });
 
-    connect(m_menu, &FluRoundMenu::closed, [=]() { startChevronAnimation(false); });
+    connect(m_menu, &FluIndicatorRoundMenu::aboutToHide, [=]() { startChevronAnimation(false); });
 
     onThemeChanged();
 }
@@ -101,7 +100,8 @@ void FluComboBox::setCurrentIndex(int index)
         return;
     m_currentIndex = index;
     updateText();
-    m_menu->setDefaultAction(m_currentIndex);
+    if (m_currentIndex >= 0 && m_currentIndex < m_menu->actions().size())
+        m_menu->setActiveAction(m_menu->actions().at(m_currentIndex));
     emit currentIndexChanged(m_currentIndex);
     emit currentTextChanged(currentText());
 }
@@ -360,7 +360,8 @@ int FluComboBox::findText(const QString& text) const
 
 void FluComboBox::setMaxVisibleItems(int num)
 {
-    m_menu->setMaxVisibleItems(num);
+    // FluPMenu（标准 QMenu 样式）不支持 FluRoundMenu 时代的 maxVisibleItems 功能，保留 API 兼容。
+    Q_UNUSED(num);
 }
 
 void FluComboBox::setPlaceholderText(const QString& text)

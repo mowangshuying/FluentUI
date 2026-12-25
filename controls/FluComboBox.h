@@ -6,6 +6,7 @@
 #include <QStyleOption>
 #include <QPainter>
 #include "FluIndicatorRoundMenu.h"
+#include "FluAction.h"
 #include <QIcon>
 #include <QStringList>
 #include <QPropertyAnimation>

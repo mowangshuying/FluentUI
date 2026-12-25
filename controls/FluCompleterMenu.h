@@ -1,10 +1,10 @@
 #pragma once
 
-#include "FluRoundMenu.h"
+#include "FluPMenu.h"
 #include <QEvent>
 
 class FluAutoSuggestBox;
-class FluCompleterMenu : public FluRoundMenu
+class FluCompleterMenu : public FluPMenu
 {
     Q_OBJECT
   public:

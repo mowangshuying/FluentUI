@@ -3,7 +3,7 @@
 #include "../controls/FluMSWindow.h"
 #include "../utils/FluUtils.h"
 #include "../controls/FluMSNavigationItem.h"
-#include "../controls/FluMenu.h"
+#include "../controls/FluPMenu.h"
 #include "../controls/FluAction.h"
 #include "../controls/FluLabel.h"
 
@@ -27,5 +27,5 @@ class FluMSWindowDemo : public FluMSWindow
     void contextMenuEvent(QContextMenuEvent* event);
 
   protected:
-    FluMenu* m_contextMenu;
+    FluPMenu* m_contextMenu;
 };

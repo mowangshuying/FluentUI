@@ -1,15 +1,15 @@
 ﻿#pragma once
 
-#include "FluRoundMenu.h"
+#include "FluPMenu.h"
 
-class FluSystemTrayMenu : public FluRoundMenu
+class FluSystemTrayMenu : public FluPMenu
 {
   public:
-    FluSystemTrayMenu(QWidget* parent = nullptr) : FluRoundMenu(parent)
+    FluSystemTrayMenu(QWidget* parent = nullptr) : FluPMenu(parent)
     {
     }
 
-    FluSystemTrayMenu(QString title, FluAwesomeType iconType = FluAwesomeType::None, QWidget* parent = nullptr) : FluRoundMenu(title, iconType, parent)
+    FluSystemTrayMenu(QString title, FluAwesomeType iconType = FluAwesomeType::None, QWidget* parent = nullptr) : FluPMenu(title, parent)
     {
     }
 

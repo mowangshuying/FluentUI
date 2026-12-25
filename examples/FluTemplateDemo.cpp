@@ -10,7 +10,6 @@
 #include "../controls/FluHNavigationSettingsItem.h"
 #include "../controls/FluThemeButton.h"
 #include <QContextMenuEvent>
-#include "../controls/FluMenuBar.h"
 // #include "../controls/FluWindowKitWindow.h
 
 FRAMELESSHELPER_USE_NAMESPACE

@@ -14,7 +14,7 @@ FluMainWidgetDemo::FluMainWidgetDemo(QWidget* parent) : FluFrameLessWidget(paren
     m_titleBar->setFixedHeight(30);
     m_titleBar->setObjectName("titleBar");
 
-    m_menuBar = new FluMenuBar();
+    m_menuBar = new FluPMenuBar();
     m_mainLayout->insertWidget(1, m_menuBar);
 
     __initMenuBar();
@@ -30,7 +30,7 @@ void FluMainWidgetDemo::__initMenuBar()
     auto saveFileAction = new FluAction("Save");
     auto exitFileAction = new FluAction("Exit");
 
-    auto fileMenu = new FluMenu(m_menuBar);
+    auto fileMenu = new FluPMenu(m_menuBar);
     fileMenu->setTitle("File");
     fileMenu->addAction(newFileAction);
     fileMenu->addAction(openFileAction);
@@ -45,7 +45,7 @@ void FluMainWidgetDemo::__initMenuBar()
     auto copyEditAction = new FluAction("Copy");
     auto pasteEditAction = new FluAction("Paste");
 
-    auto editMenu = new FluMenu(m_menuBar);
+    auto editMenu = new FluPMenu(m_menuBar);
     editMenu->setTitle("Edit");
     editMenu->addAction(undoEditAction);
     editMenu->addAction(cutEditAction);
@@ -55,7 +55,7 @@ void FluMainWidgetDemo::__initMenuBar()
     m_menuBar->addAction(editMenu->menuAction());
 
     //
-    auto changeThemeMenu = new FluMenu(m_menuBar);
+    auto changeThemeMenu = new FluPMenu(m_menuBar);
     changeThemeMenu->setTitle("ChangeTheme");
 
     auto lightAction = new FluAction("Light");
@@ -72,7 +72,7 @@ void FluMainWidgetDemo::__initMenuBar()
 
     // Help
     auto aboutAction = new FluAction("About");
-    auto helpMenu = new FluMenu(m_menuBar);
+    auto helpMenu = new FluPMenu(m_menuBar);
     helpMenu->setTitle("Help");
     helpMenu->addAction(aboutAction);
     // menuBar->addMenu(helpMenu);

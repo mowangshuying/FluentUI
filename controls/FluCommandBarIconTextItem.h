@@ -5,7 +5,7 @@
 #include <QPushButton>
 #include <QLabel>
 #include "../utils/FluUtils.h"
-#include "FluRoundMenu.h"
+#include "FluPMenu.h"
 
 class FluCommandBarIconTextItem : public FluCommandBarItem
 {
@@ -16,12 +16,12 @@ class FluCommandBarIconTextItem : public FluCommandBarItem
 
     FluCommandBarIconTextItem(FluAwesomeType type, QString text, QWidget* parent = nullptr);
 
-    FluRoundMenu* getRoundMenu()
+    FluPMenu* getRoundMenu()
     {
         return m_roundMenu;
     }
 
-    void setRoundMenu(FluRoundMenu* menu)
+    void setRoundMenu(FluPMenu* menu)
     {
         m_roundMenu = menu;
     }
@@ -44,5 +44,5 @@ class FluCommandBarIconTextItem : public FluCommandBarItem
     QLabel* m_textLabel;
     FluAwesomeType m_awesomeType;
 
-    FluRoundMenu* m_roundMenu;
+    FluPMenu* m_roundMenu;
 };

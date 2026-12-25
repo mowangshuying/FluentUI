@@ -1,10 +1,9 @@
 #pragma once
 
-#include "FluRoundMenu.h"
-#include "FluIndicatorMenuItemDeleage.h"
+#include "FluPMenu.h"
 #include "../utils/FluUtils.h"
 
-class FluIndicatorRoundMenu : public FluRoundMenu
+class FluIndicatorRoundMenu : public FluPMenu
 {
     Q_OBJECT
   public:

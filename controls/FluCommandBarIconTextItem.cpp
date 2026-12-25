@@ -23,7 +23,7 @@ FluCommandBarIconTextItem::FluCommandBarIconTextItem(QWidget* parent) : FluComma
     m_textLabel->setObjectName("textLabel");
     m_mainLayout->addWidget(m_textLabel);
 
-    m_roundMenu = new FluRoundMenu("", FluAwesomeType::None, this);
+    m_roundMenu = new FluPMenu(this);
 
     setFixedHeight(26);
     onThemeChanged();

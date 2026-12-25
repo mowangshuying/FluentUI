@@ -23,7 +23,7 @@ FluWindowKitWindow::FluWindowKitWindow(QWidget* parent) : QMainWindow(parent)
     agent->setup(this);
     // agent->setWindowAttribute("dwm-blur", true);
 
-    m_menuBar = new FluMenuBar;
+    m_menuBar = new FluPMenuBar;
     // m_menuBar->setMinimumWidth(0);
 
     m_titleLabel = new FluLabel;

@@ -1,5 +1,6 @@
 FluLineEdit {
     color: white;
+    placeholder-text-color: rgb(145, 145, 145);
     border-radius: 4px;
     border: 1px solid rgb(48, 48, 48);
     border-bottom: 1px solid rgb(154, 154, 154);

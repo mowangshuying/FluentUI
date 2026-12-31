@@ -23,7 +23,7 @@ English | <a href="README_zh_CN.md">简体中文</a>
 + Internationalization (i18n): zh-CN, en-US
 + Cross-platform: Windows, Linux, macOS
 + Gallery demo application with code examples
-+ **Python bindings** (PySide6): 181 control classes + 8 utility classes
++ **Python bindings** (PySide6): 172 control classes + 8 utility classes
 
 ## Requirements
 
@@ -111,7 +111,7 @@ Run `build&pack.bat` to configure, build, and package with a single command (req
 
 ## Python Bindings
 
-FluentUI ships a PySide6 binding layer generated with Shiboken6, packaged as two typed subpackages: `PySide6FluentUI.controls` (181 control classes) and `PySide6FluentUI.utils` (8 utility classes). Stubs (`.pyi` + `py.typed`) are generated from the C++ headers, so editors can type-check the API.
+FluentUI ships a PySide6 binding layer generated with Shiboken6, packaged as two typed subpackages: `PySide6FluentUI.controls` (172 control classes) and `PySide6FluentUI.utils` (8 utility classes). Stubs (`.pyi` + `py.typed`) are generated from the C++ headers, so editors can type-check the API.
 
 ```bash
 # Prerequisites: Python 3.13, Qt 6.9.0, Visual Studio 2022, LLVM 18

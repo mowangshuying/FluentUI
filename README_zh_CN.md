@@ -23,7 +23,7 @@
 + 国际化支持（i18n）：中文（zh-CN）、英文（en-US）
 + 跨平台：Windows、Linux、macOS
 + Gallery 示例应用，附带代码示例
-+ **Python 绑定**（PySide6）：181 个控件类 + 8 个工具类
++ **Python 绑定**（PySide6）：172 个控件类 + 8 个工具类
 
 ## 环境要求
 
@@ -111,7 +111,7 @@
 
 ## Python 绑定
 
-FluentUI 提供用 Shiboken6 生成的 PySide6 绑定层，打包为两个带类型信息的子包：`PySide6FluentUI.controls`（181 个控件类）与 `PySide6FluentUI.utils`（8 个工具类）。类型桩（`.pyi` + `py.typed`）由 C++ 头文件生成，编辑器可静态分析 API。
+FluentUI 提供用 Shiboken6 生成的 PySide6 绑定层，打包为两个带类型信息的子包：`PySide6FluentUI.controls`（172 个控件类）与 `PySide6FluentUI.utils`（8 个工具类）。类型桩（`.pyi` + `py.typed`）由 C++ 头文件生成，编辑器可静态分析 API。
 
 ```bash
 # 前置依赖：Python 3.13、Qt 6.9.0、Visual Studio 2022、LLVM 18

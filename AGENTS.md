@@ -31,7 +31,7 @@ cmake --build <repo>/build-bindings --config Release --target PySide6FluentUI
 ```
 
 > 产物：`<repo>/build-bindings/bindings/PySide6/Release/PySide6FluentUI.pyd`
-> 当前导出：181 个 `controls` 控件类 + 8 个 `utils` 工具类
+> 当前导出：172 个 `controls` 控件类 + 8 个 `utils` 工具类
 > 测试：`python bindings/PySide6/test_bindings.py`（可用环境变量 `FLUENTUI_BINDINGS_BUILD_DIR` / `FLUENTUI_QT_DIR` 指向实际构建产物）
 
 ## CMake 选项

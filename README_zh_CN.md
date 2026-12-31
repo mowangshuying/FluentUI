@@ -16,7 +16,7 @@
 
 ## 特性
 
-+ **189 个 Fluent Design 控件**，基于 Qt C++ (C++17)
++ **177 个 Fluent Design 控件**，基于 Qt C++ (C++17)
 + **3 套内置主题**：Light、Dark、Atom One Dark
 + **2300+ 图标**，基于 Segoe Fluent Icons 字体
 + 实时主题切换（信号槽机制）
@@ -140,10 +140,10 @@ wheel 打包与排障见 [bindings/PySide6/README.md](bindings/PySide6/README.md
 
 ```
 FluentUI/
-├── controls/       # 189 个 Fluent Design 控件（静态库）
+├── controls/       # 177 个 Fluent Design 控件（静态库）
 ├── utils/          # 主题/图标/配置工具类（静态库）
 ├── gallery/        # 完整演示应用（59 个页面）
-├── examples/       # 77 个单控件演示（可执行文件）
+├── examples/       # 73 个单控件演示（可执行文件）
 ├── bindings/PySide6/  # PySide6 Python 绑定（Shiboken6 生成）
 ├── 3rdparty/       # 6 个第三方库（源码集成）
 ├── stylesheet/     # 588 个 QSS 文件（每套主题 196 个 × 3 套）

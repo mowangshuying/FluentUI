@@ -16,7 +16,7 @@ English | <a href="README_zh_CN.md">简体中文</a>
 
 ## Features
 
-+ **189 Fluent Design controls** for Qt C++ (C++17)
++ **177 Fluent Design controls** for Qt C++ (C++17)
 + **3 built-in themes**: Light, Dark, Atom One Dark
 + **2300+ icons** via Segoe Fluent Icons font
 + Real-time theme switching with signal-slot mechanism
@@ -140,10 +140,10 @@ See [bindings/PySide6/README.md](bindings/PySide6/README.md) for wheel packaging
 
 ```
 FluentUI/
-├── controls/       # 189 Fluent Design controls (static library)
+├── controls/       # 177 Fluent Design controls (static library)
 ├── utils/          # Theme/Icon/Config utilities (static library)
 ├── gallery/        # Full demo application (59 pages)
-├── examples/       # 77 single-control demos (executable)
+├── examples/       # 73 single-control demos (executable)
 ├── bindings/PySide6/  # PySide6 Python bindings (Shiboken6 generated)
 ├── 3rdparty/       # 6 third-party libraries (source)
 ├── stylesheet/     # 588 QSS files (196 × 3 themes)
